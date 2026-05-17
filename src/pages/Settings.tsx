@@ -8,7 +8,8 @@ export default function Settings() {
     storeName: 'VOLTE',
     phone: '',
     address: '',
-    receiptMessage: 'نتمنى لكم يوماً سعيداً'
+    receiptMessage: 'نتمنى لكم يوماً سعيداً',
+    lowStockThreshold: 5
   });
   
   const [saveMessage, setSaveMessage] = useState('');
@@ -87,6 +88,17 @@ export default function Settings() {
                 type="text" 
                 value={settings.receiptMessage}
                 onChange={e => setStoreSettings({...settings, receiptMessage: e.target.value})}
+                className="w-full p-2 border rounded-lg focus:outline-none focus:border-yellow-400" 
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-neutral-700 mb-1">تنبيه نواقص المخزون (الكمية الأقل من أو تساوي)</label>
+              <input 
+                type="number" 
+                min="0"
+                value={settings.lowStockThreshold}
+                onChange={e => setStoreSettings({...settings, lowStockThreshold: Number(e.target.value)})}
                 className="w-full p-2 border rounded-lg focus:outline-none focus:border-yellow-400" 
               />
             </div>

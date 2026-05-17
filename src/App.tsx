@@ -5,6 +5,8 @@ import Inventory from './pages/Inventory';
 import POS from './pages/POS';
 import Sales from './pages/Sales';
 import Settings from './pages/Settings';
+import Suppliers from './pages/Suppliers';
+import Shifts from './pages/Shifts';
 
 export default function App() {
   return (
@@ -14,8 +16,10 @@ export default function App() {
         <main className="flex-1 overflow-y-auto print:overflow-visible flex flex-col">
           <Routes>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/shifts" element={<Shifts />} />
             <Route path="/pos" element={<POS />} />
             <Route path="/inventory" element={<Inventory />} />
+            <Route path="/suppliers" element={<Suppliers />} />
             <Route path="/sales" element={<Sales />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>

@@ -1,12 +1,14 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, ShoppingCart, Package, ReceiptText, Settings as SettingsIcon } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, Package, ReceiptText, Settings as SettingsIcon, Clock, UserPlus } from 'lucide-react';
 
 export default function Sidebar() {
   const menuItems = [
     { name: 'لوحة القيادة', icon: LayoutDashboard, path: '/' },
+    { name: 'الورديات (تقفيل)', icon: Clock, path: '/shifts' },
     { name: 'نقطة البيع (POS)', icon: ShoppingCart, path: '/pos' },
     { name: 'المخزون', icon: Package, path: '/inventory' },
-    { name: 'المبيعات', icon: ReceiptText, path: '/sales' },
+    { name: 'حسابات الموردين', icon: UserPlus, path: '/suppliers' },
+    { name: 'سجل المبيعات', icon: ReceiptText, path: '/sales' },
     { name: 'الإعدادات والنسخ', icon: SettingsIcon, path: '/settings' },
   ];
 

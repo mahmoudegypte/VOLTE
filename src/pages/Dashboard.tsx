@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getProducts, getSales } from '../lib/storage';
+import { getProducts, getSales, getSettings } from '../lib/storage';
 import { Product } from '../types';
 import { CircleDollarSign, PackageSearch, AlertTriangle, TrendingUp, DollarSign } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -13,10 +13,13 @@ export default function Dashboard() {
   });
   
   const [lowStockProducts, setLowStockProducts] = useState<Product[]>([]);
+  const [threshold, setThreshold] = useState(5);
 
   useEffect(() => {
     const products = getProducts();
     const sales = getSales();
+    const settings = getSettings();
+    setThreshold(settings.lowStockThreshold);
     
     const todaySales = sales.filter(s => {
       const saleDate = new Date(s.date);
@@ -33,7 +36,7 @@ export default function Dashboard() {
 
     const profitToday = totalToday - totalCostOfTodaySales;
     
-    const lowStock = products.filter(p => p.stock <= 5);
+    const lowStock = products.filter(p => p.stock <= settings.lowStockThreshold);
 
     setStats({
       totalSales: totalToday,
@@ -79,7 +82,7 @@ export default function Dashboard() {
           <div className="p-4 border-b border-neutral-200 flex justify-between items-center bg-red-50">
             <h3 className="font-bold flex items-center gap-2 text-red-600">
               <AlertTriangle size={20} />
-              تنبيهات نواقص المخزون ({lowStockProducts.length})
+              تنبيهات نواقص المخزون ({lowStockProducts.length}) - الحد: {threshold}
             </h3>
             <Link to="/inventory" className="text-sm font-bold bg-white text-black px-3 py-1 rounded shadow-sm border border-neutral-200">الذهاب للمخزون</Link>
           </div>
